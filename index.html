@@ -498,7 +498,7 @@ body {
      DRAGONFLY
 ========================= -->
 
-<div id="dragonfly">🪰</div>
+<div id="dragonfly">🐉</div>
 
 
 <!-- =========================
@@ -520,7 +520,7 @@ body {
 
     <div class="photo-row left">
         <div class="photo-card">
-            <img src="photo1.jpg" alt="Memory 1">
+            <img src="Untitled.png" alt="Memory 1">
             <div class="photo-number">Memory 1 ❤️</div>
         </div>
     </div>
@@ -530,7 +530,7 @@ body {
 
     <div class="photo-row right">
         <div class="photo-card">
-            <img src="photo2.jpg" alt="Memory 2">
+            <img src="Untitled1.png" alt="Memory 2">
             <div class="photo-number">Memory 2 ❤️</div>
         </div>
     </div>
@@ -540,7 +540,7 @@ body {
 
     <div class="photo-row left">
         <div class="photo-card">
-            <img src="photo3.jpg" alt="Memory 3">
+            <img src="Untitled2.png" alt="Memory 3">
             <div class="photo-number">Memory 3 ❤️</div>
         </div>
     </div>
@@ -550,7 +550,7 @@ body {
 
     <div class="photo-row right">
         <div class="photo-card">
-            <img src="photo4.jpg" alt="Memory 4">
+            <img src="Untitled3.png" alt="Memory 4">
             <div class="photo-number">Memory 4 ❤️</div>
         </div>
     </div>
@@ -560,7 +560,7 @@ body {
 
     <div class="photo-row left">
         <div class="photo-card">
-            <img src="photo5.jpg" alt="Memory 5">
+            <img src="screenshot1.png" alt="Memory 5">
             <div class="photo-number">Memory 5 ❤️</div>
         </div>
     </div>
@@ -570,7 +570,7 @@ body {
 
     <div class="photo-row right">
         <div class="photo-card">
-            <img src="photo6.jpg" alt="Memory 6">
+            <img src="screenshot4.png" alt="Memory 6">
             <div class="photo-number">Memory 6 ❤️</div>
         </div>
     </div>
@@ -580,7 +580,7 @@ body {
 
     <div class="photo-row left">
         <div class="photo-card">
-            <img src="photo7.jpg" alt="Memory 7">
+            <img src="screenshot5.png" alt="Memory 7">
             <div class="photo-number">Memory 7 ❤️</div>
         </div>
     </div>
@@ -590,7 +590,7 @@ body {
 
     <div class="photo-row right">
         <div class="photo-card">
-            <img src="photo8.jpg" alt="Memory 8">
+            <img src="thumbi8.png" alt="Memory 8">
             <div class="photo-number">Memory 8 ❤️</div>
         </div>
     </div>
@@ -600,18 +600,8 @@ body {
 
     <div class="photo-row left">
         <div class="photo-card">
-            <img src="photo9.jpg" alt="Memory 9">
+            <img src="Screenshot (1).png" alt="Memory 9">
             <div class="photo-number">Memory 9 ❤️</div>
-        </div>
-    </div>
-
-
-    <!-- Picture 10 -->
-
-    <div class="photo-row right">
-        <div class="photo-card">
-            <img src="photo10.jpg" alt="Memory 10">
-            <div class="photo-number">Memory 10 ❤️</div>
         </div>
     </div>
 
@@ -663,7 +653,7 @@ body {
 <div id="surprise-overlay">
 
     <img
-        src="surprise.png"
+        src="Untitled4.png"
         alt="Surprise"
         class="surprise-image"
     >
@@ -1013,44 +1003,9 @@ function createBurst() {
             rotate + "deg"
         );
 
-        /*
-           Make the special words slightly larger
-        */
-
-        if (
-            text === "ar" ||
-            text === "san" ||
-            text === "5" ||
-            text === "un"
-        ) {
-
-            item.style.fontSize = "34px";
-            item.style.color = "#7654db";
-
-        }
-
         giftSection.appendChild(item);
 
-        /*
-           Start animation
-        */
-
-        requestAnimationFrame(function() {
-
-            item.classList.add("active");
-
-        });
-
-
-        /*
-           Remove after animation
-        */
-
-        setTimeout(function() {
-
-            item.remove();
-
-        }, 2500);
+        item.classList.add("active");
 
     });
 
