@@ -133,13 +133,13 @@ body {
     margin-bottom: 100px;
 }
 
-/* Dragonfly */
+/* Butterfly */
 
-#dragonfly {
+#butterfly {
     position: fixed;
     left: 50px;
     top: 45%;
-    font-size: 42px;
+    font-size: 60px;
     z-index: 100;
     pointer-events: none;
     transition: transform 0.15s ease-out;
@@ -428,9 +428,9 @@ body {
 
 @media (max-width: 700px) {
 
-    #dragonfly {
+    #butterfly {
         left: 15px;
-        font-size: 32px;
+        font-size: 48px;
     }
 
     .photo-row {
@@ -496,10 +496,10 @@ body {
 
 
 <!-- =========================
-     DRAGONFLY
+     BUTTERFLY
 ========================= -->
 
-<div id="dragonfly">🐉</div>
+<div id="butterfly">🦋</div>
 
 
 <!-- =========================
@@ -782,13 +782,13 @@ revealPhotos();
 
 
 /* =========================
-   DRAGONFLY MOVEMENT
+   BUTTERFLY MOVEMENT
 ========================= */
 
-const dragonfly =
-    document.getElementById("dragonfly");
+const butterfly =
+    document.getElementById("butterfly");
 
-function moveDragonfly() {
+function moveButterfly() {
 
     const scrollTop =
         window.scrollY;
@@ -803,7 +803,7 @@ function moveDragonfly() {
         scrollTop / maxScroll;
 
     /*
-       The dragonfly moves from
+       The butterfly moves from
        left → right → left while
        the user scrolls.
     */
@@ -817,16 +817,16 @@ function moveDragonfly() {
         Math.sin(progress * Math.PI * 10)
         * 20;
 
-    dragonfly.style.transform =
+    butterfly.style.transform =
         `translate(${x}px, ${y}px) rotate(${Math.sin(progress * Math.PI * 8) * 12}deg)`;
 }
 
 window.addEventListener(
     "scroll",
-    moveDragonfly
+    moveButterfly
 );
 
-moveDragonfly();
+moveButterfly();
 
 
 /* =========================
@@ -1006,4 +1006,5 @@ function createBurst() {
 </script>
 
 </body>
+
 </html>
