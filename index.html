@@ -486,11 +486,12 @@ body {
 
 
 <!-- =========================
-     MUSIC
+     MUSIC - AUTOPLAY WITH CONTROLS
 ========================= -->
 
-<audio id="backgroundMusic" loop>
+<audio id="backgroundMusic" loop controls style="position: fixed; bottom: 20px; right: 20px; z-index: 500;">
     <source src="music.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
 </audio>
 
 
@@ -734,15 +735,6 @@ const music =
     document.getElementById("backgroundMusic");
 
 openButton.addEventListener("click", function () {
-
-    /* Start music after user's click */
-
-    music.volume = 0.65;
-
-    music.play().catch(function(error) {
-        console.log("Audio could not start:", error);
-    });
-
 
     /* Scroll to pictures */
 
