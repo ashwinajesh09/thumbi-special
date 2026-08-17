@@ -116,6 +116,11 @@ body {
     position: relative;
     padding: 100px 5% 150px;
     overflow: hidden;
+    display: none;
+}
+
+#journey.unlocked {
+    display: block;
 }
 
 .journey-title {
@@ -218,7 +223,7 @@ body {
 
 #gift-section {
     min-height: 700px;
-    display: flex;
+    display: none;
     flex-direction: column;
     justify-content: center;
     align-items: center;
@@ -230,6 +235,10 @@ body {
         radial-gradient(circle at center,
         rgba(255,255,255,0.95),
         rgba(238,225,255,0.9));
+}
+
+#gift-section.unlocked {
+    display: flex;
 }
 
 .gift-title {
@@ -424,6 +433,20 @@ body {
     font-size: 38px;
 }
 
+/* Music Player */
+
+#backgroundMusic {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 500;
+    display: none;
+}
+
+#backgroundMusic.show {
+    display: block;
+}
+
 /* Mobile */
 
 @media (max-width: 700px) {
@@ -473,7 +496,7 @@ body {
     <div class="welcome-content">
 
         <h1 class="welcome-title">
-            Welcome, Thumbi! 🥰
+            HAPPY BIRTHDAY THUMBI MACHANNEEEEEE 🥰
         </h1>
 
         <button class="welcome-button" id="openButton">
@@ -489,7 +512,7 @@ body {
      MUSIC - AUTOPLAY WITH CONTROLS
 ========================= -->
 
-<audio id="backgroundMusic" loop controls style="position: fixed; bottom: 20px; right: 20px; z-index: 500;">
+<audio id="backgroundMusic" loop>
     <source src="music.mp3" type="audio/mpeg">
     Your browser does not support the audio element.
 </audio>
@@ -734,14 +757,28 @@ const openButton =
 const music =
     document.getElementById("backgroundMusic");
 
+const journey =
+    document.getElementById("journey");
+
+const giftSection =
+    document.getElementById("gift-section");
+
 openButton.addEventListener("click", function () {
 
-    /* Scroll to pictures */
+    /* Show music player */
+    music.classList.add("show");
 
-    document.getElementById("journey")
-        .scrollIntoView({
-            behavior: "smooth"
-        });
+    /* Unlock journey and gift sections */
+    journey.classList.add("unlocked");
+    giftSection.classList.add("unlocked");
+
+    /* Play music */
+    music.play();
+
+    /* Scroll to pictures */
+    journey.scrollIntoView({
+        behavior: "smooth"
+    });
 
 });
 
@@ -841,9 +878,6 @@ const numberOverlay =
 
 const surpriseOverlay =
     document.getElementById("surprise-overlay");
-
-const giftSection =
-    document.getElementById("gift-section");
 
 
 let giftOpened = false;
