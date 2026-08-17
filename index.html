@@ -23,6 +23,10 @@ body {
     color: #333;
 }
 
+body.no-scroll {
+    overflow: hidden;
+}
+
 /* =========================
    WELCOME PAGE
 ========================= */
@@ -117,10 +121,12 @@ body {
     padding: 100px 5% 150px;
     overflow: hidden;
     display: none;
+    visibility: hidden;
 }
 
 #journey.unlocked {
     display: block;
+    visibility: visible;
 }
 
 .journey-title {
@@ -230,6 +236,7 @@ body {
     text-align: center;
     position: relative;
     overflow: hidden;
+    visibility: hidden;
 
     background:
         radial-gradient(circle at center,
@@ -239,6 +246,7 @@ body {
 
 #gift-section.unlocked {
     display: flex;
+    visibility: visible;
 }
 
 .gift-title {
@@ -496,7 +504,7 @@ body {
     <div class="welcome-content">
 
         <h1 class="welcome-title">
-            HAPPY BIRTHDAY THUMBI MACHANNEEEEEE 🥰
+            HAPPY BIRTHDAY THUMBI MACHANNEEEE 🥰
         </h1>
 
         <button class="welcome-button" id="openButton">
@@ -512,7 +520,7 @@ body {
      MUSIC - AUTOPLAY WITH CONTROLS
 ========================= -->
 
-<audio id="backgroundMusic" loop>
+<audio id="backgroundMusic" loop controls>
     <source src="music.mp3" type="audio/mpeg">
     Your browser does not support the audio element.
 </audio>
@@ -763,7 +771,12 @@ const journey =
 const giftSection =
     document.getElementById("gift-section");
 
+const body = document.body;
+
 openButton.addEventListener("click", function () {
+
+    /* Remove scroll lock */
+    body.classList.remove("no-scroll");
 
     /* Show music player */
     music.classList.add("show");
@@ -772,14 +785,26 @@ openButton.addEventListener("click", function () {
     journey.classList.add("unlocked");
     giftSection.classList.add("unlocked");
 
-    /* Play music */
-    music.play();
+    /* Play music with error handling */
+    const playPromise = music.play();
+    if (playPromise !== undefined) {
+        playPromise.catch(error => {
+            console.log("Autoplay prevented:", error);
+        });
+    }
 
     /* Scroll to pictures */
-    journey.scrollIntoView({
-        behavior: "smooth"
-    });
+    setTimeout(function() {
+        journey.scrollIntoView({
+            behavior: "smooth"
+        });
+    }, 100);
 
+});
+
+/* Lock scroll on page load */
+document.addEventListener("DOMContentLoaded", function() {
+    body.classList.add("no-scroll");
 });
 
 
